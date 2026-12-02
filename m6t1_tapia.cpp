@@ -37,7 +37,7 @@ void method1() {
     }
     cout << "Total " << item << "seen: " << total << endl;
     average = (double) total / SIZE; // double / int -> double
-    cout << "Average  per day: " << average << endl;
+    cout << "Average per day: " << average << endl;
 for (int i=0; i < SIZE; i++) {
     cout << "Day " << i+1 << ": " << counts[i] << endl;
     }
@@ -60,7 +60,7 @@ void method2() {
     }
     cout << "Total " << item << " seen: " << total << endl;
     average = (double) total / SIZE; // double / int -> double
-    cout << "Average  per day: " << average << endl;
+    cout << "Average per day: " << average << endl;
 }
 
 void method3() {;
