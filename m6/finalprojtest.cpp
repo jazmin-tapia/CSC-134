@@ -1,4 +1,7 @@
-//final project messing around 
+//final project prototype// M6HW
+//Jazmin Tapia
+// CSC 134
+// December 2nd 2026
 #include <iostream>
 #include <string>
 #include <vector>
@@ -8,21 +11,21 @@ using namespace std;
 
 string line = "--------------------------------------------------------------------------";
 int bandaidchoice;
-int talktoAureliachoice;
-int talktoSeraphinachoice;
-int talktoJasonchoice;
-int Jasonchoices;
-int Seraphinachoices;
-int Aureliachoices;
-int talktoaureliaagain;
+int talktoAmeliachoice;
+int talktoAngelinechoice;
+int talktoFreddiechoice;
+int Freddiechoices;
+int Angelinechoices;
+int Ameliachoices;
+int talktoameliaagain;
 int Nursechoice;
 int boxchoice;
 int choiceopenbox;
 string trycode;
 bool hasbandaid = false;
 bool hasvasepiece = false;
-bool unlockjason = false;
-bool unlockaurelia = false;
+bool unlockfreddie = false;
+bool unlockamelia = false;
 bool unlockbandaid = false;
 bool unlock4digcode = false;
 bool gameRunning = true;
@@ -73,6 +76,24 @@ void ballroom();
 // start main 
 int main() {
 // Optional room-specific actions, indexed by Room
+cout << "You: Oh no.. I just knocked over this fancy vase! It looks really expensive and old..." << endl;
+cout << line << endl;
+cout << "Angeline: It looks like you broke something.." << endl;
+cout << "That vase was worth 80,000 dollars!" << endl;
+cout << "Are you a new student? I'm Angeline, a part of the History club at Crown Heights Academy." << endl;
+cout << line << endl;
+cout << "You: yeah, will I get in trouble for breaking the vase? I don't want to lose my scholarship here!" << endl;
+cout << line << endl;
+cout << "Angeline: Oh, don't worry! Just find all the missing pieces of the vase and we can put it back together!" << endl;
+cout << line << endl;
+cout << "You: All right.." << endl;
+cout << "You find most pieces over the next few days, but notice there is a piece missing.." << endl;
+cout << line << endl;
+cout << "Angeline: Oh! Find the last piece, it must be in the Academy somewhere, " << endl;
+cout << "Bring it to me and we'll fix it for you; just let me know when you find it. I'll be waiting. " << endl;
+cout << line << endl;
+cout << "  " << endl;
+
 void (*roomActions[NUM_ROOMS])() = {
     commonroom,
     studyhall,
@@ -214,41 +235,42 @@ void commonroom() {
     cout << "Gold accents decorate the dome, and the balcony has an overlook of the mountain town." << endl;
     cout << "Velvet furniture and glass accents are scattered throughout the vast room." << endl;
     cout << line << endl;
-    cout << "Seraphina is sitting on a seat, reading a book." << endl;
-    cout << "Wanna talk with Seraphina?" << endl;
+    cout << "Angeline is sitting on a seat, reading a book." << endl;
+    cout << "Wanna talk with Angeline?" << endl;
     cout << "[1] Yes" << endl;
     cout << "[2] No" << endl;
-    talktoSeraphinachoice = readChoice();
-if (1 == talktoSeraphinachoice) {
+    talktoAngelinechoice = readChoice();
+if (1 == talktoAngelinechoice) {
     cout << line << endl;
-    cout << "Seraphina: Hi! What's up?" << endl;
+    cout << "Angeline: Hi! What's up?" << endl;
     cout << "[1] I have the missing vase piece!!" << endl;
     cout << "[2] Where should I start?" << endl;
     cout << "[3] Just saying hi!" << endl;
-    Seraphinachoices = readChoice();
+    Angelinechoices = readChoice();
     cout << line << endl;
-    if (1 == Seraphinachoices) {
+    if (1 == Angelinechoices) {
         if (!hasvasepiece) {
-            cout << "Seraphina: Hahaha, funny joke." << endl;
+            cout << "Angeline: Hahaha, funny joke." << endl;
             cout << "On a real note, come find me when you find the vase piece, okay?" << endl;
             cout << line << endl;
         } else if (hasvasepiece) {
-            cout << "Seraphina: Wow!! you actually have it, that's great!" << endl;
+            cout << "Angeline: Wow!! you actually have it, that's great!" << endl;
             cout << "Let me go get my clubmates, just give us a day to fix it and don't worry about it from now on!! " << endl;
             cout << "We've got you, there's no chance you'll lose your scholarship now. " << endl;
             cout << " * They fix the vase, and you go on to live your best life, with no worries about losing your scholarship at this" << endl;
             cout << "prestigious academy. * " << endl;
+            cout << line << endl;
             cout << " * YOU WON!:D * " << endl;
             gameRunning = false;
             
         } 
-    } else if (2 == Seraphinachoices) {
-        cout << "Seraphina: Ummm, I would say find Jason, he has eyes everywhere." << endl;
+    } else if (2 == Angelinechoices) {
+        cout << "Angeline: Ummm, I would say find Freddie, he has eyes everywhere." << endl;
         cout << "Maybe he knows something about the vase piece. " << endl;
-        unlockjason = true;
+        unlockfreddie = true;
         cout << line << endl;
-    } else if (3 == Seraphinachoices) {
-        cout << "Seraphina: Hi! " << endl;
+    } else if (3 == Angelinechoices) {
+        cout << "Angeline: Hi! " << endl;
         cout << "I can't wait until you find the vase piece. " << endl;
         cout << "I know it might be a bit difficult, this academy is massive." << endl;
         cout << "Welcome though! So happy you're here." << endl;
@@ -256,7 +278,7 @@ if (1 == talktoSeraphinachoice) {
     } else {
         cout << "That's not a valid choice, please try again." << endl;
     }
-} else if (2 == talktoSeraphinachoice) {
+} else if (2 == talktoAngelinechoice) {
     return;
 } else {
     cout << "That's not a valid choice, please try again." << endl;
@@ -269,41 +291,45 @@ void studyhall() {
     cout << " " << endl;
     cout << "Out of the corner of your eye, you see a blonde guy who is writing intensively into a notebook." << endl;
     cout << line << endl;
-    if (unlockjason) {
-        cout << "It seems like this might be who Seraphina was talking about. " << endl;
+    if (unlockfreddie) {
+        cout << "It seems like this might be who Angeline was talking about. " << endl;
         cout << "[1] Approach him" << endl;
         cout << "[2] Ignore him" << endl;
-        talktoJasonchoice = readChoice();
-        if (talktoJasonchoice == 1 && !unlockaurelia) {
+        talktoFreddiechoice = readChoice();
+        if (talktoFreddiechoice == 1 && !unlockamelia) {
             cout << line << endl;
-            cout << "Jason: Shhhh! I'm trying to study here. Do you need something right now?" << endl;
+            cout << "Freddie: Shhhh! I'm trying to study here. Do you need something right now?" << endl;
             cout << "[1] Do you know anything about a missing vase piece?" << endl;
             cout << "[2] Just wanted to say hello!" << endl;
             cout << "[3] Never mind..." << endl;
-            Jasonchoices = readChoice();
-            if (Jasonchoices == 1) {
+            Freddiechoices = readChoice();
+            if (Freddiechoices == 1) {
                 cout << line << endl;
-                cout << "Jason: I mean, I did see a golden suspicious box around the academy not too long ago," << endl;
+                cout << "Freddie: I mean, I did see a golden suspicious box around the academy not too long ago," << endl;
                 cout << "Maybe that has something to do with it?" << endl;
                 cout << "It was locked though, so find the combination to the box," << endl;
                 cout << "I'm sure someone has it around here." << endl;
                 cout << "I'm going back to studying now, okay?" << endl;
-                unlockaurelia = true;
+                unlockamelia = true;
                 cout << line << endl;
-            } else if (Jasonchoices == 2) {
-                cout << "Jason: Oh... Hi! " << endl;
+            } else if (Freddiechoices == 2) {
+                cout << line << endl;
+                cout << "Freddie: Oh... Hi! " << endl;
                 cout << "Sorry I was so rude, I just have a test coming up, I'm stressed." << endl;
                 cout << "We could catch up another day though, when I'm not studying." << endl;
-            } else if (Jasonchoices == 3) {
-                cout << "Jason: Oh! Alright." << endl;
+                cout << line << endl;
+            } else if (Freddiechoices == 3) {
+                cout << line << endl;
+                cout << "Freddie: Oh! Alright." << endl;
+                cout << line << endl;
             } else {
                 cout << "That's not a valid choice, please try again." << endl;
             }
-        } else if (talktoJasonchoice == 2) {
+        } else if (talktoFreddiechoice == 2) {
             return;
-        } else if (talktoJasonchoice == 1 && unlockaurelia) {
+        } else if (talktoFreddiechoice == 1 && unlockamelia) {
             cout << line << endl;
-            cout << "Jason: Remember, I'm trying to study here!" << endl;
+            cout << "Freddie: Remember, I'm trying to study here!" << endl;
             cout << line << endl;
         } else {
             cout << "That's not a valid choice, please try again." << endl;
@@ -314,67 +340,85 @@ void conservatory() {
 cout << "The sunlight is beaming in, and the detailed white arches of the conservatory are bright" << endl;
 cout << "The flowers make a rainbow of different colors; there are butterflies as well" << endl;
 cout << "On the other side of the conservatory, there is a redhead girl sniffing flowers." << endl;
-cout << "She notices you coming in and immediately scowls" << endl;
-
+cout << "  " << endl;
+cout << "She notices you coming in and immediately scowls." << endl;
+cout << line << endl;
 if (!unlockbandaid) {
 cout << "[1] Attempt to strike up a conversation with her" << endl;
 cout << "[2] Sniff a flower too" << endl;
-talktoAureliachoice = readChoice();
-    if (talktoAureliachoice == 1 && unlockaurelia) {
-cout << "Aurelia: What do you want? " << endl;
+talktoAmeliachoice = readChoice();
+    if (talktoAmeliachoice == 1 && unlockamelia) {
+cout << line << endl;
+cout << "Amelia: What do you want? " << endl;
 cout << "[1] Do you know anything about a combination to a box?" << endl;
 cout << "[2] Nothing.. you scare me." << endl;
-Aureliachoices = readChoice();
-        if (Aureliachoices == 1) {
-    cout << "I might've seen a 4-digit code somewhere.. maybe that's what you're looking for?" << endl;
+Ameliachoices = readChoice();
+        if (Ameliachoices == 1) {
+    cout << line << endl;
+    cout << "Amelia: I might've seen a 4-digit code somewhere.. maybe that's what you're looking for?" << endl;
     cout << "I'll only give it to you if you get me a bandaid though." << endl;
     cout << "I got a papercut earlier, it hurts and I don't know where I could find one." << endl;
     cout << "Don't bother me until you find one." << endl;
+    cout << line << endl;
     unlockbandaid = true;
-        } else if (Aureliachoices == 2) {
-    cout << "Uhhh.. I don't really care." << endl;
+        } else if (Ameliachoices == 2) {
+    cout << line << endl;
+    cout << "Amelia: Uhhh.. I don't really care." << endl;
+    cout << line << endl;
         }
-    } else if (talktoAureliachoice == 1 && !unlockaurelia) {
+    } else if (talktoAmeliachoice == 1 && !unlockamelia) {
+        cout << line << endl;
         cout << "You: Nice weather out huh?" << endl;
-        cout << "Aurelia: ...I don't care about the weather ... " << endl;
-    } else if (talktoAureliachoice == 2) {
+        cout << "Amelia: ...I don't care about the weather ... " << endl;
+        cout << line << endl;
+    } else if (talktoAmeliachoice == 2) {
+    cout << line << endl;
     cout << "The flowers smell good!!" << endl;
+    cout << line << endl;
     } else {
     cout << "That's not a valid choice, please try again." << endl;
         }
 } else if (unlockbandaid) {
-cout << "Talk to Aurelia? " << endl;
+cout << "Talk to Amelia? " << endl;
 cout << "[1] Yes" << endl;
  cout << "[2] No" << endl;
-talktoaureliaagain = readChoice();
-    if (talktoaureliaagain == 1 && hasbandaid) {
+talktoameliaagain = readChoice();
+    if (talktoameliaagain == 1 && hasbandaid) {
+        cout << line << endl;
         cout << "You: I have your bandaid!" << endl;
-        cout << "*You give the bandaid to Aurelia*" << endl;
+        cout << "*You give the bandaid to Amelia*" << endl;
         cout << "Oh, you did find one! I guess this means I'll give you the code I found..." << endl;
         cout << "I saw 0117 on a post it note in class. That's all I can give you." << endl;
         unlock4digcode = true;
-    } else if (talktoaureliaagain == 1 && !hasbandaid) {
-            cout << "Aurelia: Ummm.. let me know when you find a bandaid." << endl;
-    } else if (talktoaureliaagain ==2) {
+        cout << line << endl;
+    } else if (talktoameliaagain == 1 && !hasbandaid) {
+            cout << line << endl;
+            cout << "Amelia: Ummm.. let me know when you find a bandaid." << endl;
+            cout << line << endl;
+    } else if (talktoameliaagain ==2) {
             return;
     } else {
         cout << "That's not a valid choice, please try again." << endl;
     }   
 } else if (unlock4digcode) {
-cout << "Aurelia realizes it's you and cracks a smile. " << endl;
+cout << "Amelia realizes it's you and cracks a smile. " << endl;
 }
 }
 
 void infirmary() {
 cout << "A nurse is sitting at the front desk, and the air smells like disinfectants and fresh linen. " << endl;
 if (!unlockbandaid) {
+   cout << "   " << endl;
    cout <<  "You look around, but it doesn't seem like the piece of vase would be here." << endl;
+   cout << line << endl;
 } else if (unlockbandaid) {
+    cout << "   " << endl;
     cout << "Talk to the nurse?" << endl;
     cout << "[1] Yes" << endl;
     cout << "[2] No" << endl;
     Nursechoice = readChoice();
     if (Nursechoice == 1 && !hasbandaid) {
+        cout << line << endl;
         cout << "The nurse: What can I do for you? " << endl;
         cout << "You: I need a bandaid for someone I know." << endl;
         cout << "She has an injury. " << endl;
@@ -382,10 +426,13 @@ if (!unlockbandaid) {
         cout << "*Gives you the bandaid*" << endl;
         cout << "The nurse: That should be good enough!" << endl;
         hasbandaid = true;
+        cout << line << endl;
     } else if (Nursechoice == 2) {
         return;
     } else if (Nursechoice == 1 && hasbandaid) {
+        cout << line << endl;
         cout << "The Nurse: let me know if there is anything else I can do for you!" << endl;
+        cout << line << endl;
     } else {
         cout << "That's not a valid choice, please try again." << endl;
 
@@ -395,14 +442,17 @@ if (!unlockbandaid) {
 
 void ballroom() {
 cout << "For some reason, there is classical music playing. There are grandeur columns surrounding the room." << endl;
+cout << string << endl;
 cout << "You spot a golden box leaned against a corinthian pillar. " << endl;
 cout << "[1] Ignore it" << endl;
 cout << "[2] Inspect it" << endl;
 boxchoice = readChoice();
+cout << line << endl;
 if (boxchoice == 1) {
     return;
 } else if (boxchoice ==2) {
     cout << "It's a pretty, gold box that requires a 4 number combination to open..." << endl;
+    cout << "   " << endl;
     if (!unlock4digcode) {
         cout << "You: I don't really want to try a random combination.. I'd have to just guess." << endl;
         cout << "[1] try to guess the combination anyways " << endl;
@@ -417,21 +467,26 @@ if (boxchoice == 1) {
         cout << "That's not a valid choice, please try again." << endl;
     }
     if (choiceopenbox == 1) {
-        cout << "What code should I try?";
+        cout << line << endl;
+        cout << "What code should I try?" << endl;
         cin >> trycode;
         if (trycode == "0117") {
+            cout << line << endl;
             cout << "It unlocked." << endl;
             cout << "The vase piece is in here!" << endl;
             cout << "*You pick up the vase piece*" << endl;
-            cout << "I should find Seraphina and let her know." << endl;
+            cout << "I should find Angeline and let her know." << endl;
             hasvasepiece = true;
+            cout << line << endl;
+        } else {
+            cout << line << endl;
+            cout << "That's the wrong code, it won't unlock." << endl;
+            cout << line << endl;
         }
     } else if (choiceopenbox == 2) {
-        cout << "I guess I'll try and open this box later.";
+        cout << "I guess I'll try and open this box later." << endl;
+
     }
 }
-
-
-
 
 }
