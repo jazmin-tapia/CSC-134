@@ -2,6 +2,7 @@
 //Jazmin Tapia
 // CSC 134
 // December 2nd 2026
+// gold
 #include <iostream>
 #include <string>
 #include <vector>
