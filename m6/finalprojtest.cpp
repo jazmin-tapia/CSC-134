@@ -11,10 +11,15 @@ int talktoSeraphinachoice;
 int talktoJasonchoice;
 int Jasonchoices;
 int Seraphinachoices;
+int Aureliachoices;
+int talktoaureliaagain;
+int Nursechoice;
 bool hasbandaid = false;
 bool hasvasepiece = false;
 bool unlockjason = false;
 bool unlockaurelia = false;
+bool unlockbandaid = false;
+bool unlock4digcode = false;
 bool gameRunning = true;
 
 
@@ -56,8 +61,8 @@ int main() {
 void (*roomActions[NUM_ROOMS])() = {
     commonroom,
     studyhall,
-    nullptr,
-    nullptr,
+    conservatory,
+    infirmary,
     nullptr
 };
 
@@ -74,9 +79,9 @@ string roomNames[NUM_ROOMS] = {
  string roomDescriptions[NUM_ROOMS] = {
 "A large, sophisticated room with a central crystal chandelier. Fancy pillars surround the interior" ,
 "Walls align with perfectly rowed books. Tall shelves with tall arches, wtih a marble shining floor.",
-"conservator",
-"infirmary desc",
-"ballroom desc"
+"A spacious, glass enclosed building with luscious flowers, plants and greenery surrounding it.",
+"A grand medical room, with medical beds and an abundance of medical supplies. ",
+"A grand, sophisticated ballroom, with detailed crown molding and the most detailed chandelier. "
 };
     
 // Adjacency list using a 2D array
@@ -246,7 +251,7 @@ void studyhall() {
         cout << "[1] Approach him" << endl;
         cout << "[2] Ignore him" << endl;
         cin >> talktoJasonchoice;
-        if (talktoJasonchoice == 1) {
+        if (talktoJasonchoice == 1 && !unlockaurelia) {
             cout << "Jason: Shhhh! I'm trying to study here. Do you need something right now?" << endl;
             cout << "[1] Do you know anything about a missing vase piece?" << endl;
             cout << "[2] Just wanted to say hello!" << endl;
@@ -271,31 +276,97 @@ void studyhall() {
 
         } else if (talktoJasonchoice == 2) {
             return;
+        } else if (talktoJasonchoice == 1 && unlockaurelia) {
+            cout << "Jason: Remember, I'm trying to study here!" << endl;
         } else {
             cout << "That's not a valid choice, please try again." << endl;
         }
     }
 }
-void ballroom() {
+void conservatory() {
+cout << "The sunlight is beaming in, and the detailed white arches of the conservatory are bright" << endl;
+cout << "The flowers make a rainbow of different colors; there are butterflies as well" << endl;
+cout << "On the other side of the conservatory, there is a redhead girl sniffing flowers." << endl;
+cout << "She notices you coming in and immediately scowls" << endl;
 
+if (!unlockbandaid) {
+cout << "[1] Attempt to strike up a conversation with her" << endl;
+cout << "[2] Sniff a flower too" << endl;
+cin >> talktoAureliachoice;
+    if (talktoAureliachoice == 1 && unlockaurelia) {
+cout << "Aurelia: What do you want? " << endl;
+cout << "[1] Do you know anything about a combination to a box?" << endl;
+cout << "[2] Nothing.. you scare me." << endl;
+cin >> Aureliachoices;
+        if (Aureliachoices == 1) {
+    cout << "I might've seen a 4-digit code somewhere.. maybe that's what you're looking for?" << endl;
+    cout << "I'll only give it to you if you get me a bandaid though." << endl;
+    cout << "I got a papercut earlier, it hurts and I don't know where I could find one." << endl;
+    cout << "Don't bother me until you find one." << endl;
+    unlockbandaid = true;
+        } else if (Aureliachoices == 2) {
+    cout << "Uhhh.. I don't really care." << endl;
+        }
+    } else if (talktoAureliachoice == 1 && !unlockaurelia) {
+        cout << "You: Nice weather out huh?" << endl;
+        cout << "Aurelia: ...I don't care about the weather ... " << endl;
+    } else if (talktoAureliachoice == 2) {
+    cout << "The flowers smell good!!" << endl;
+    } else {
+    cout << "That's not a valid choice, please try again." << endl;
+        }
+} else if (unlockbandaid) {
+cout << "Talk to Aurelia? " << endl;
+cout << "[1] Yes" << endl;
+ cout << "[2] No" << endl;
+cin >> talktoaureliaagain;
+    if (talktoaureliaagain == 1 && hasbandaid) {
+        cout << "You: I have your bandaid!" << endl;
+        cout << "*You give the bandaid to Aurelia*" << endl;
+        cout << "Oh, you did find one! I guess this means I'll give you the code I found..." << endl;
+        cout << "I saw 0117 on a post it note in class. That's all I can give you." << endl;
+        unlock4digcode = true;
+    } else if (talktoaureliaagain == 1 && !hasbandaid) {
+            cout << "Aurelia: Ummm.. let me know when you find a bandaid." << endl;
+    } else if (talktoaureliaagain ==2) {
+            return;
+    } else {
+        cout << "That's not a valid choice, please try again." << endl;
+    }   
+} else if (unlock4digcode) {
+cout << "Aurelia realizes it's you and cracks a smile. " << endl;
+}
 }
 
 void infirmary() {
-cout << "Nurse asks what are you doing here. " << endl;
-
-cout << "Nurse asks if you want a bandaid. " << endl;
-cout << "[1] Yes" << endl;
-cout << "[2] No" << endl;
-cin >> bandaidchoice;
-cout << "Okay leave now. " << endl;
+cout << "A nurse is sitting at the front desk, and the air smells like disinfectants and fresh linen. " << endl;
+if (!unlockbandaid) {
+   cout <<  "You look around, but it doesn't seem like the piece of vase would be here." << endl;
+} else if (unlockbandaid) {
+    cout << "Talk to the nurse?" << endl;
+    cout << "[1] Yes" << endl;
+    cout << "[2] No" << endl;
+    cin >> Nursechoice;
+    if (Nursechoice == 1 && !hasbandaid) {
+        cout << "The nurse: What can I do for you? " << endl;
+        cout << "You: I need a bandaid for someone I know." << endl;
+        cout << "She has an injury. " << endl;
+        cout << "The nurse: Oh dear!" << endl;
+        cout << "*Gives you the bandaid*" << endl;
+        cout << "The nurse: That should be good enough!" << endl;
+        hasbandaid = true;
+    } else if (Nursechoice == 2) {
+        return;
+    } else if (Nursechoice == 1 && hasbandaid) {
+        cout << "The Nurse: let me know if there is anything else I can do for you!" << endl;
+    }
+}
 }
 
-void conservatory() {
-cout << "There is a girl sniffing flowers on the other side of the conservatory." << endl;
-cout << "She notices you coming in and immediately scowls." << endl;
-cout << "[1] Strike up a conversation" << endl;
-cout << "[2] sniff a flower too" << endl;
-cin >> talktoAureliachoice;
+void ballroom() {
+cout << "For some reason, there is classical music playing. There are grandeur columns surrounding the room." << endl;
+cout << "You spot a golden box leaned against a corinthian pillar. " << endl;
+
 
 
 
